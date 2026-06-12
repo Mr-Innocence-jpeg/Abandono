@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abandono Paternal - Impacto Psicológico</title>
+
+<style>
+:root{
+  --rojo:#b71c1c;
+  --rojo2:#e53935;
+  --bg:#ffffff;
+  --text:#1a1a1a;
+}
+
+body.dark{
+  --bg:#0f0f0f;
+  --text:#f5f5f5;
+}
+
+body{
+  margin:0;
+  font-family:Arial;
+  background:var(--bg);
+  color:var(--text);
+  transition:0.3s;
+}
+
+/* PORTADA */
+.portada{
+  background:linear-gradient(135deg,var(--rojo),var(--rojo2));
+  color:white;
+  text-align:center;
+  padding:140px 20px;
+}
+
+.portada h1{
+  font-size:2.6em;
+  animation:fadeIn 1.5s ease;
+}
+
+/* NAV */
+nav{
+  background:var(--rojo);
+  padding:12px;
+  position:sticky;
+  top:0;
+  text-align:center;
+  z-index:999;
+}
+
+nav a{
+  color:white;
+  margin:0 10px;
+  font-weight:bold;
+  text-decoration:none;
+}
+
+/* SECCIONES */
+section{
+  max-width:1000px;
+  margin:auto;
+  padding:60px 20px;
+  opacity:0;
+  transform:translateY(40px);
+  transition:all 0.8s ease;
+}
+
+section.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+h2{
+  color:var(--rojo);
+  border-left:6px solid var(--rojo2);
+  padding-left:10px;
+}
+
+.card{
+  background:var(--bg);
+  padding:20px;
+  margin-top:20px;
+  border-radius:12px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.15);
+}
+
+img{
+  width:100%;
+  border-radius:12px;
+  margin-top:15px;
+}
+
+/* BOTÓN */
+button{
+  position:fixed;
+  right:15px;
+  bottom:15px;
+  padding:12px;
+  border:none;
+  border-radius:50px;
+  background:var(--rojo);
+  color:white;
+  cursor:pointer;
+}
+
+/* FOOTER */
+footer{
+  background:var(--rojo);
+  color:white;
+  text-align:center;
+  padding:20px;
+}
+
+/* ANIM */
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(-20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+/* BARRAS */
+.bar{
+  height:20px;
+  background:#eee;
+  border-radius:10px;
+  overflow:hidden;
+  margin:10px 0;
+}
+
+.fill{
+  height:100%;
+  background:var(--rojo2);
+}
+</style>
+</head>
+
+<body>
+
+<!-- PORTADA -->
+<div class="portada">
+  <h1>Abandono Paternal y Daño Psicológico</h1>
+  <p>Impacto emocional profundo en jóvenes</p>
+</div>
+
+<nav>
+  <a href="#intro">Inicio</a>
+  <a href="#teoria">Marco Teórico</a>
+  <a href="#cons">Consecuencias</a>
+  <a href="#grafica">Gráfica</a>
+  <a href="#conclusion">Conclusión</a>
+</nav>
+
+<!-- INTRO -->
+<section id="intro">
+  <h2>Introducción</h2>
+  <div class="card">
+    El abandono paternal puede generar efectos emocionales graves en la adolescencia.
+    <img src="https://images.unsplash.com/photo-1522098543979-ffc7f79d6c8a">
+  </div>
+</section>
+
+<!-- TEORÍA -->
+<section id="teoria">
+  <h2>Marco Teórico</h2>
+  <div class="card">
+    La figura paterna influye en la identidad, autoestima y desarrollo emocional del joven.
+    <img src="https://images.unsplash.com/photo-1503455637927-730bce8583c0">
+  </div>
+</section>
+
+<!-- CONSECUENCIAS -->
+<section id="cons">
+  <h2>Consecuencias Psicológicas</h2>
+  <div class="card">
+
+    <p>Baja autoestima</p>
+    <div class="bar"><div class="fill" style="width:90%"></div></div>
+
+    <p>Ansiedad</p>
+    <div class="bar"><div class="fill" style="width:80%"></div></div>
+
+    <p>Depresión</p>
+    <div class="bar"><div class="fill" style="width:85%"></div></div>
+
+    <p>Inseguridad emocional</p>
+    <div class="bar"><div class="fill" style="width:88%"></div></div>
+
+    <p>Dificultad social</p>
+    <div class="bar"><div class="fill" style="width:75%"></div></div>
+
+  </div>
+</section>
+
+<!-- GRÁFICA -->
+<section id="grafica">
+  <h2>Gráfica de Impacto (%)</h2>
+  <div class="card">
+
+    <p>Baja autoestima 90%</p>
+    <p>Ansiedad 80%</p>
+    <p>Depresión 85%</p>
+    <p>Inseguridad 88%</p>
+    <p>Dificultad social 75%</p>
+
+    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71">
+
+  </div>
+</section>
+
+<!-- CONCLUSIÓN -->
+<section id="conclusion">
+  <h2>Conclusión</h2>
+  <div class="card">
+    El abandono paternal deja marcas profundas en la salud mental de los jóvenes.
+    Es importante generar conciencia social y apoyo emocional.
+  </div>
+</section>
+
+<footer>
+  Creado por: Mariana López Montiel
+</footer>
+
+<button onclick="toggle()">🌙</button>
+
+<script>
+
+// SCROLL ANIMATION
+const sec = document.querySelectorAll("section");
+
+window.addEventListener("scroll", ()=>{
+  sec.forEach(s=>{
+    if(s.getBoundingClientRect().top < window.innerHeight - 100){
+      s.classList.add("show");
+    }
+  });
+});
+
+// DARK MODE
+function toggle(){
+  document.body.classList.toggle("dark");
+}
+
+</script>
+
+</body>
+</html>
